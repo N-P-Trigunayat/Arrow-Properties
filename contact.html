@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Arrow Properties</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+
+/* ═══ HERO ═══ */
+.contact-hero {
+  padding:150px 0 80px;background:var(--bg);
+  position:relative;overflow:hidden;
+}
+.contact-hero::before {
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(31,184,212,0.14) 1px,transparent 1px);
+  background-size:36px 36px;pointer-events:none;
+  mask-image:radial-gradient(ellipse 70% 70% at 70% 50%,black 0%,transparent 100%);
+}
+.contact-hero-inner {
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.contact-hero-left h1 { animation:fadeSlideUp 0.8s var(--ease) both; }
+.contact-hero-left h1 em{font-style:normal;color:var(--teal);}
+.contact-hero-left p{max-width:440px;margin-top:16px;margin-bottom:0;animation:fadeSlideUp 0.8s 0.15s var(--ease) both;}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* Quick contact pills */
+.contact-quick-pills {
+  display:flex;flex-direction:column;gap:14px;
+  animation:fadeSlideUp 0.8s 0.3s var(--ease) both;
+}
+.quick-pill {
+  display:flex;align-items:center;gap:16px;
+  background:white;border:1.5px solid rgba(10,22,40,0.08);
+  border-radius:var(--radius-lg);padding:16px 20px;
+  cursor:none;transition:all var(--duration) var(--ease);
+  text-decoration:none;
+}
+.quick-pill:hover{border-color:var(--teal);box-shadow:var(--shadow);transform:translateX(4px);}
+.quick-pill-icon {
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.quick-pill-icon svg{width:20px;height:20px;fill:white;}
+.quick-pill-label{font-size:0.72rem;color:var(--navy-40);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;}
+.quick-pill-value{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--navy);}
+.quick-pill-arrow{margin-left:auto;width:30px;height:30px;background:var(--teal-10);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all var(--duration) var(--ease);}
+.quick-pill-arrow svg{width:12px;height:12px;stroke:var(--teal);fill:none;stroke-width:2.5;transition:transform var(--duration) var(--ease);}
+.quick-pill:hover .quick-pill-arrow{background:var(--teal);}
+.quick-pill:hover .quick-pill-arrow svg{stroke:white;transform:translateX(2px);}
+
+/* ═══ MAIN FORM SECTION ═══ */
+.contact-main {
+  padding:80px 0 110px;
+}
+.contact-main-inner {
+  display:grid;grid-template-columns:1fr 400px;gap:60px;align-items:start;
+}
+
+/* Conversational Form */
+.conv-form-wrap {
+  background:white;border-radius:var(--radius-xl);
+  border:1.5px solid rgba(10,22,40,0.07);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.conv-form-header {
+  background:linear-gradient(135deg,var(--navy),#15264a);
+  padding:36px 40px;position:relative;overflow:hidden;
+}
+.conv-form-header::before{
+  content:'';position:absolute;top:-50px;right:-50px;
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(31,184,212,0.15) 0%,transparent 70%);
+}
+.conv-form-header::after{
+  content:'';position:absolute;bottom:-30px;left:40px;
+  width:150px;height:150px;
+  background:radial-gradient(circle,rgba(232,84,26,0.1) 0%,transparent 70%);
+}
+.conv-form-header h2{color:white;font-size:1.8rem;margin-bottom:8px;position:relative;z-index:1;}
+.conv-form-header h2 span{color:var(--teal);}
+.conv-form-header p{color:rgba(255,255,255,0.6);font-size:0.9rem;position:relative;z-index:1;margin:0;}
+
+.conv-form-body{padding:40px;}
+.conv-question{margin-bottom:28px;}
+.conv-question-label{
+  display:block;font-family:var(--font-display);font-size:1.05rem;
+  font-weight:700;color:var(--navy);margin-bottom:14px;
+  position:relative;padding-left:18px;
+}
+.conv-question-label::before{
+  content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:4px;height:18px;background:var(--teal);border-radius:2px;
+}
+/* Radio cards */
+.radio-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.radio-card{position:relative;}
+.radio-card input[type="radio"]{position:absolute;opacity:0;width:0;height:0;}
+.radio-card label{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:16px 10px;background:var(--bg);border:1.5px solid rgba(10,22,40,0.1);
+  border-radius:var(--radius-lg);cursor:none;transition:all var(--duration) var(--ease);
+  text-align:center;
+}
+.radio-card label:hover{border-color:var(--teal);background:var(--teal-10);}
+.radio-card input:checked + label{border-color:var(--teal);background:var(--teal-10);}
+.radio-card label svg{width:22px;height:22px;fill:var(--navy-40);transition:fill var(--duration) var(--ease);}
+.radio-card label:hover svg,.radio-card input:checked + label svg{fill:var(--teal);}
+.radio-card-text{font-size:0.78rem;font-weight:600;color:var(--navy);}
+
+/* Budget slider */
+.budget-wrap{background:var(--bg);border:1.5px solid rgba(10,22,40,0.08);border-radius:var(--radius-lg);padding:20px 24px;}
+.budget-display{
+  font-family:var(--font-display);font-size:1.6rem;font-weight:900;
+  color:var(--teal);margin-bottom:8px;
+}
+.budget-range-labels{display:flex;justify-content:space-between;font-size:0.72rem;color:var(--navy-40);margin-top:6px;}
+input[type="range"]{width:100%;accent-color:var(--teal);cursor:pointer;}
+
+/* Intent radios */
+.intent-options{display:flex;flex-direction:column;gap:10px;}
+.intent-option{position:relative;}
+.intent-option input[type="radio"]{position:absolute;opacity:0;width:0;height:0;}
+.intent-option label{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 18px;background:var(--bg);border:1.5px solid rgba(10,22,40,0.09);
+  border-radius:var(--radius-lg);cursor:none;transition:all var(--duration) var(--ease);
+}
+.intent-option label:hover{border-color:var(--teal);}
+.intent-option input:checked + label{border-color:var(--teal);background:var(--teal-10);}
+.intent-check{
+  width:20px;height:20px;border-radius:50%;border:2px solid rgba(10,22,40,0.2);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:all var(--duration) var(--ease);
+}
+.intent-option input:checked + label .intent-check{background:var(--teal);border-color:var(--teal);}
+.intent-option input:checked + label .intent-check::after{content:'✓';font-size:0.65rem;color:white;font-weight:700;}
+.intent-text{font-size:0.875rem;font-weight:600;color:var(--navy);}
+
+/* Fields */
+.contact-fields-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;}
+.contact-field label{display:block;font-size:0.75rem;font-weight:600;color:var(--navy-40);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;}
+.contact-field input{width:100%;border:1.5px solid rgba(10,22,40,0.1);border-radius:var(--radius);padding:12px 16px;font-family:var(--font-body);font-size:0.9rem;color:var(--navy);background:var(--bg);outline:none;transition:border-color var(--duration) var(--ease),box-shadow var(--duration) var(--ease);}
+.contact-field input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,184,212,0.1);}
+.contact-field input::placeholder{color:var(--navy-40);}
+.contact-submit{
+  width:100%;background:var(--orange);color:white;border:none;
+  border-radius:var(--radius-pill);padding:16px;
+  font-family:var(--font-body);font-size:1rem;font-weight:700;cursor:none;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:all var(--duration) var(--ease);
+}
+.contact-submit:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 10px 30px rgba(232,84,26,0.38);}
+.contact-submit svg{width:18px;height:18px;stroke:white;fill:none;stroke-width:2;}
+
+/* ═══ RIGHT SIDEBAR ═══ */
+.contact-sidebar{}
+.contact-info-card{
+  background:var(--navy);border-radius:var(--radius-xl);
+  padding:36px;position:relative;overflow:hidden;margin-bottom:20px;
+}
+.contact-info-card::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(31,184,212,0.15) 0%,transparent 70%);
+}
+.contact-info-card::after{
+  content:'';position:absolute;bottom:-40px;left:-20px;
+  width:150px;height:150px;
+  background:radial-gradient(circle,rgba(232,84,26,0.1) 0%,transparent 70%);
+}
+.contact-info-card-inner{position:relative;z-index:1;}
+.contact-info-card h3{color:white;font-size:1.3rem;margin-bottom:6px;}
+.contact-info-card > p{color:rgba(255,255,255,0.5);font-size:0.85rem;margin-bottom:28px;}
+.cic-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:20px;}
+.cic-item:last-of-type{margin-bottom:0;}
+.cic-icon{width:38px;height:38px;background:rgba(31,184,212,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cic-icon svg{width:16px;height:16px;fill:var(--teal);}
+.cic-label{font-size:0.72rem;color:rgba(255,255,255,0.4);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px;}
+.cic-val{font-size:0.9rem;color:rgba(255,255,255,0.85);font-weight:500;}
+.cic-val a{color:rgba(255,255,255,0.85);transition:color var(--duration) var(--ease);}
+.cic-val a:hover{color:var(--teal);}
+.cic-divider{height:1px;background:rgba(255,255,255,0.07);margin:20px 0;}
+.office-hours-row{display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:8px;}
+.office-hours-row .day{color:rgba(255,255,255,0.45);}
+.office-hours-row .time{color:rgba(255,255,255,0.8);font-weight:600;}
+
+/* WhatsApp card */
+.wa-card{
+  background:linear-gradient(135deg,#128C7E,#25D366);
+  border-radius:var(--radius-xl);padding:28px;
+  display:flex;align-items:center;gap:20px;cursor:none;
+  transition:all var(--duration) var(--ease);margin-bottom:20px;
+  text-decoration:none;
+}
+.wa-card:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(37,211,102,0.38);}
+.wa-icon{width:52px;height:52px;background:rgba(255,255,255,0.2);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.wa-icon svg{width:26px;height:26px;fill:white;}
+.wa-label{font-size:0.75rem;color:rgba(255,255,255,0.8);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;}
+.wa-title{font-family:var(--font-display);font-size:1.05rem;font-weight:800;color:white;margin-top:2px;}
+.wa-sub{font-size:0.75rem;color:rgba(255,255,255,0.7);margin-top:2px;}
+.wa-arrow{margin-left:auto;width:32px;height:32px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.wa-arrow svg{width:14px;height:14px;stroke:white;fill:none;stroke-width:2.5;}
+
+/* Map placeholder */
+.map-placeholder{
+  background:white;border:1.5px solid rgba(10,22,40,0.07);
+  border-radius:var(--radius-xl);overflow:hidden;
+}
+.map-ph-img{
+  height:200px;background:linear-gradient(135deg,#e8f0fa,#d0dff0);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.map-pin{
+  width:44px;height:44px;background:var(--orange);border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 20px rgba(232,84,26,0.4);
+  animation:mapPinBounce 2s ease infinite;
+}
+.map-pin svg{width:18px;height:18px;fill:white;transform:rotate(45deg);}
+@keyframes mapPinBounce{0%,100%{transform:rotate(-45deg) translateY(0)}50%{transform:rotate(-45deg) translateY(-6px)}}
+.map-ph-label{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:white;border-radius:var(--radius-pill);padding:6px 14px;font-size:0.78rem;font-weight:600;color:var(--navy);white-space:nowrap;box-shadow:var(--shadow);}
+.map-ph-addr{padding:16px 20px;border-top:1px solid rgba(10,22,40,0.07);font-size:0.82rem;color:var(--navy-40);}
+.map-ph-addr strong{color:var(--navy);display:block;font-family:var(--font-display);margin-bottom:2px;}
+
+/* ═══ BOTTOM TRUST ═══ */
+.contact-trust{
+  padding:80px 0;background:white;
+  position:relative;overflow:hidden;
+}
+.contact-trust::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 50%,rgba(31,184,212,0.04) 0%,transparent 70%);
+  pointer-events:none;
+}
+.contact-trust-inner{text-align:center;margin-bottom:52px;}
+.contact-trust-inner h2{margin-bottom:12px;}
+.contact-trust-inner h2 span{color:var(--teal);}
+.trust-points-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.trust-point{text-align:center;padding:32px 20px;}
+.trust-point-icon{
+  width:60px;height:60px;border-radius:18px;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 16px;transition:all 350ms var(--ease);
+}
+.trust-point:hover .trust-point-icon{transform:scale(1.1) rotate(-4deg);}
+.trust-point-icon svg{width:26px;height:26px;fill:white;}
+.trust-point h4{font-family:var(--font-display);font-size:1rem;font-weight:800;color:var(--navy);margin-bottom:8px;}
+.trust-point p{font-size:0.82rem;line-height:1.6;color:var(--navy-40);}
+
+@media(max-width:1024px){
+  .contact-hero-inner{grid-template-columns:1fr;}
+  .contact-main-inner{grid-template-columns:1fr;}
+  .radio-cards{grid-template-columns:repeat(3,1fr);}
+  .trust-points-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:600px){
+  .contact-fields-row{grid-template-columns:1fr;}
+  .radio-cards{grid-template-columns:1fr 1fr;}
+  .trust-points-grid{grid-template-columns:1fr 1fr;}
+}
+  </style>
+</head>
+<body>
+
+
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo.png" alt="Arrow Properties">
+      <div class="nav-logo-text">Arrow Properties<small>Your Path to a New Home</small></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="properties.html">Properties</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="https://wa.me/919999999999" class="btn btn-orange" style="padding:9px 20px;font-size:0.82rem;" target="_blank">WhatsApp Us</a>
+      <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="contact-hero">
+  <div class="container">
+    <div class="contact-hero-inner">
+      <div class="contact-hero-left">
+        <div class="section-label">Get in Touch</div>
+        <h1>Let's Find Your <em>Perfect</em><br>Property Together</h1>
+        <p>Tell us what you're looking for. Our team will get back to you within a few hours — no sales pressure, just honest guidance.</p>
+      </div>
+      <div class="contact-quick-pills">
+        <a href="tel:+919999999999" class="quick-pill">
+          <div class="quick-pill-icon" style="background:var(--teal);">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 012 4.18 2 2 0 014 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 18z"/></svg>
+          </div>
+          <div>
+            <div class="quick-pill-label">Call Us</div>
+            <div class="quick-pill-value">+91 99999 99999</div>
+          </div>
+          <div class="quick-pill-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </a>
+        <a href="https://wa.me/919999999999" class="quick-pill" target="_blank">
+          <div class="quick-pill-icon" style="background:#25D366;">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413zM12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.126 1.534 5.862L0 24l6.306-1.654A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+          </div>
+          <div>
+            <div class="quick-pill-label">WhatsApp (Fastest)</div>
+            <div class="quick-pill-value">Chat with Us Now</div>
+          </div>
+          <div class="quick-pill-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </a>
+        <a href="mailto:hello@arrowproperties.in" class="quick-pill">
+          <div class="quick-pill-icon" style="background:var(--orange);">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="quick-pill-label">Email Us</div>
+            <div class="quick-pill-value">hello@arrowproperties.in</div>
+          </div>
+          <div class="quick-pill-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </a>
+        <div class="quick-pill" style="cursor:default;">
+          <div class="quick-pill-icon" style="background:#6366f1;">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="quick-pill-label">Visit Our Office</div>
+            <div class="quick-pill-value">Hazratganj, Lucknow</div>
+          </div>
+          <div class="quick-pill-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN FORM -->
+<section class="contact-main">
+  <div class="container">
+    <div class="contact-main-inner">
+
+      <!-- CONVERSATIONAL FORM -->
+      <div class="conv-form-wrap reveal">
+        <div class="conv-form-header">
+          <h2>Start Your <span>Search</span></h2>
+          <p>Answer a few quick questions and we'll match you with the right properties and advisor.</p>
+        </div>
+        <div class="conv-form-body">
+          <form id="contactForm">
+
+            <!-- Q1: Property Type -->
+            <div class="conv-question">
+              <label class="conv-question-label">I'm looking for a...</label>
+              <div class="radio-cards">
+                <div class="radio-card">
+                  <input type="radio" name="proptype" id="t-home" value="home" checked>
+                  <label for="t-home">
+                    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    <span class="radio-card-text">Home</span>
+                  </label>
+                </div>
+                <div class="radio-card">
+                  <input type="radio" name="proptype" id="t-luxury" value="luxury">
+                  <label for="t-luxury">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <span class="radio-card-text">Luxury</span>
+                  </label>
+                </div>
+                <div class="radio-card">
+                  <input type="radio" name="proptype" id="t-commercial" value="commercial">
+                  <label for="t-commercial">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+                    <span class="radio-card-text">Commercial</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q2: Budget -->
+            <div class="conv-question">
+              <label class="conv-question-label">My budget is around...</label>
+              <div class="budget-wrap">
+                <div class="budget-display" id="budgetLabel">₹50L</div>
+                <input type="range" id="budgetRange" min="20" max="500" value="50" step="10">
+                <div class="budget-range-labels"><span>₹20 Lakhs</span><span>₹5 Crore+</span></div>
+              </div>
+            </div>
+
+            <!-- Q3: Intent -->
+            <div class="conv-question">
+              <label class="conv-question-label">I'd like to...</label>
+              <div class="intent-options">
+                <div class="intent-option">
+                  <input type="radio" name="intent" id="i-visit" value="visit" checked>
+                  <label for="i-visit">
+                    <div class="intent-check"></div>
+                    <span class="intent-text">🏠 Visit a property in person</span>
+                  </label>
+                </div>
+                <div class="intent-option">
+                  <input type="radio" name="intent" id="i-callback" value="callback">
+                  <label for="i-callback">
+                    <div class="intent-check"></div>
+                    <span class="intent-text">📞 Get a callback from an advisor</span>
+                  </label>
+                </div>
+                <div class="intent-option">
+                  <input type="radio" name="intent" id="i-info" value="info">
+                  <label for="i-info">
+                    <div class="intent-check"></div>
+                    <span class="intent-text">💬 Ask a question first</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q4: Details -->
+            <div class="conv-question">
+              <label class="conv-question-label">And you are...</label>
+              <div class="contact-fields-row">
+                <div class="contact-field">
+                  <label>Your Name</label>
+                  <input type="text" placeholder="Full name" required>
+                </div>
+                <div class="contact-field">
+                  <label>Phone Number</label>
+                  <input type="tel" placeholder="+91 98765 43210" required>
+                </div>
+              </div>
+            </div>
+
+            <button class="contact-submit" type="submit">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              Start My Property Search →
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDEBAR -->
+      <div class="contact-sidebar reveal reveal-delay-2">
+        <!-- Contact Card -->
+        <div class="contact-info-card">
+          <div class="contact-info-card-inner">
+            <h3>Reach Us Directly</h3>
+            <p>We're available Mon–Sat, 10am to 7pm</p>
+            <div class="cic-item">
+              <div class="cic-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 012 4.18 2 2 0 014 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6z"/></svg></div>
+              <div>
+                <div class="cic-label">Phone</div>
+                <div class="cic-val"><a href="tel:+919999999999">+91 99999 99999</a></div>
+              </div>
+            </div>
+            <div class="cic-item">
+              <div class="cic-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+              <div>
+                <div class="cic-label">Email</div>
+                <div class="cic-val"><a href="mailto:hello@arrowproperties.in">hello@arrowproperties.in</a></div>
+              </div>
+            </div>
+            <div class="cic-item">
+              <div class="cic-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div>
+                <div class="cic-label">Office Address</div>
+                <div class="cic-val">Arrow Properties, 2nd Floor, Hazratganj, Lucknow — 226001</div>
+              </div>
+            </div>
+            <div class="cic-divider"></div>
+            <div class="office-hours-row"><span class="day">Mon – Fri</span><span class="time">10:00 am – 7:00 pm</span></div>
+            <div class="office-hours-row"><span class="day">Saturday</span><span class="time">10:00 am – 5:00 pm</span></div>
+            <div class="office-hours-row"><span class="day">Sunday</span><span class="time">By Appointment</span></div>
+          </div>
+        </div>
+
+        <!-- WhatsApp Quick Card -->
+        <a href="https://wa.me/919999999999" class="wa-card" target="_blank">
+          <div class="wa-icon">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413zM12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.126 1.534 5.862L0 24l6.306-1.654A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+          </div>
+          <div>
+            <div class="wa-label">Fastest Response</div>
+            <div class="wa-title">WhatsApp Us</div>
+            <div class="wa-sub">Typically replies in under 10 minutes</div>
+          </div>
+          <div class="wa-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </a>
+
+        <!-- Map -->
+        <div class="map-placeholder">
+          <div class="map-ph-img">
+            <div class="map-pin">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="map-ph-label">📍 Arrow Properties, Hazratganj</div>
+          </div>
+          <div class="map-ph-addr">
+            <strong>Arrow Properties</strong>
+            2nd Floor, Hazratganj, Lucknow, Uttar Pradesh — 226001
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST POINTS -->
+<section class="contact-trust">
+  <div class="container">
+    <div class="contact-trust-inner reveal">
+      <div class="section-label" style="justify-content:center;margin-bottom:14px;">Why Reach Out?</div>
+      <h2>What Happens When You <span>Contact Us</span></h2>
+      <p style="max-width:480px;margin:12px auto 0;">Here's exactly what to expect when you get in touch with Arrow Properties.</p>
+    </div>
+    <div class="trust-points-grid">
+      <div class="trust-point reveal">
+        <div class="trust-point-icon" style="background:var(--teal);">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h4>Quick Response</h4>
+        <p>We respond to every enquiry within 2–4 hours. WhatsApp for an even faster reply.</p>
+      </div>
+      <div class="trust-point reveal reveal-delay-1">
+        <div class="trust-point-icon" style="background:var(--orange);">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h4>Dedicated Advisor</h4>
+        <p>You'll be paired with a single expert who understands your requirements and handles everything.</p>
+      </div>
+      <div class="trust-point reveal reveal-delay-2">
+        <div class="trust-point-icon" style="background:var(--teal);">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h4>No Pressure</h4>
+        <p>We'll never push you into anything. Our job is to inform and guide — the decision is always yours.</p>
+      </div>
+      <div class="trust-point reveal reveal-delay-3">
+        <div class="trust-point-icon" style="background:var(--orange);">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h4>Fully Confidential</h4>
+        <p>Your contact details are never shared with third parties. Your enquiry stays strictly between us and you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><img src="assets/logo.png" alt="Arrow Properties"><div class="footer-logo-text">Arrow Properties<small>Your Path to a New Home</small></div></div>
+        <p class="footer-tagline">A premium real estate brokerage connecting buyers with extraordinary properties from builders you can trust.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" class="footer-social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" class="footer-social-btn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Explore</h5><ul class="footer-links"><li><a href="properties.html?type=residential">Residential</a></li><li><a href="properties.html?type=luxury">Luxury</a></li><li><a href="properties.html?type=commercial">Commercial</a></li></ul></div>
+      <div class="footer-col"><h5>Company</h5><ul class="footer-links"><li><a href="about.html">About Us</a></li><li><a href="about.html#team">Our Team</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+      <div class="footer-col"><h5>Reach Us</h5>
+        <div class="footer-contact-item"><div class="footer-contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 012 4.18 2 2 0 014 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6z"/></svg></div><a href="tel:+919999999999">+91 99999 99999</a></div>
+        <div class="footer-contact-item" style="margin-top:10px;"><div class="footer-contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><a href="mailto:hello@arrowproperties.in">hello@arrowproperties.in</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 Arrow Properties. All rights reserved.</span><span>Designed with ♥ for homebuyers</span></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919999999999" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413zM12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.126 1.534 5.862L0 24l6.306-1.654A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+</a>
+<script src="js/main.js"></script>
+</body>
+</html>

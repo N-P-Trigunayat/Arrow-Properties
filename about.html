@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Arrow Properties</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+
+/* ═══ ABOUT HERO ═══ */
+.about-hero {
+  min-height: 85vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  padding-top: 88px;
+  position: relative;
+}
+.about-hero::before {
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(31,184,212,0.14) 1px,transparent 1px);
+  background-size:36px 36px;pointer-events:none;
+  mask-image:radial-gradient(ellipse 60% 70% at 30% 50%,black 0%,transparent 100%);
+}
+.about-hero-left {
+  display:flex;flex-direction:column;justify-content:center;
+  padding:80px 60px 80px 48px;position:relative;z-index:2;
+}
+.about-hero-eyebrow {
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--orange-10);border:1px solid rgba(232,84,26,0.2);
+  border-radius:var(--radius-pill);padding:6px 16px;
+  font-size:0.75rem;font-weight:700;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--orange);margin-bottom:28px;width:fit-content;
+  animation:fadeSlideUp 0.8s var(--ease) both;
+}
+.about-hero-left h1 {
+  font-size:clamp(2.8rem,5vw,4.2rem);margin-bottom:24px;
+  animation:fadeSlideUp 0.8s 0.1s var(--ease) both;
+}
+.about-hero-left h1 em { font-style:normal;color:var(--orange); }
+.about-hero-left h1 span { color:var(--teal); }
+.about-hero-left p {
+  font-size:1.05rem;max-width:440px;line-height:1.75;margin-bottom:36px;
+  animation:fadeSlideUp 0.8s 0.2s var(--ease) both;
+}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+.about-hero-right {
+  position:relative;overflow:hidden;
+  clip-path:polygon(10% 0,100% 0,100% 100%,0 100%);
+  animation:heroImgReveal 1.2s 0.3s var(--ease) both;
+}
+@keyframes heroImgReveal{from{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%);opacity:0}to{clip-path:polygon(10% 0,100% 0,100% 100%,0 100%);opacity:1}}
+.about-hero-right img { width:100%;height:100%;object-fit:cover; }
+.about-hero-right-overlay {
+  position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(244,248,255,0.3) 0%,transparent 40%),
+             linear-gradient(to bottom,transparent 50%,rgba(10,22,40,0.5) 100%);
+}
+.about-hero-float {
+  position:absolute;bottom:36px;left:-10px;
+  background:white;border-radius:var(--radius-lg);
+  padding:16px 22px;box-shadow:var(--shadow-xl);
+  display:flex;align-items:center;gap:14px;
+  animation:fadeSlideUp 1s 1.1s var(--ease) both;
+}
+.about-float-icon {
+  width:44px;height:44px;background:var(--teal-10);
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+}
+.about-float-icon svg { width:22px;height:22px;fill:var(--teal); }
+.about-float-label { font-size:0.72rem;color:var(--navy-40);font-weight:500; }
+.about-float-val { font-family:var(--font-display);font-size:1.05rem;font-weight:800;color:var(--navy); }
+
+/* ═══ STATS BAND ═══ */
+.about-stats-band {
+  background:var(--teal);
+  position:relative;z-index:3;
+}
+.about-stats-inner {
+  transform:skewY(-3.5deg);background:var(--teal);padding:52px 0;
+}
+.about-stats-content {
+  transform:skewY(3.5deg);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;text-align:center;
+}
+.astat-item {
+  padding:8px 24px;border-right:1px solid rgba(255,255,255,0.2);
+}
+.astat-item:last-child{border-right:none;}
+.astat-num{font-family:var(--font-display);font-size:clamp(2.2rem,3.5vw,3rem);font-weight:900;color:white;line-height:1;margin-bottom:6px;}
+.astat-label{font-size:0.82rem;font-weight:600;color:rgba(255,255,255,0.75);text-transform:uppercase;letter-spacing:0.08em;}
+
+/* ═══ STORY ═══ */
+.story-section { padding:110px 0; }
+.story-inner {
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.story-img-wrap {
+  position:relative;
+}
+.story-img-main {
+  border-radius:var(--radius-xl);overflow:hidden;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),calc(100% - 40px) 100%,0 100%);
+  height:480px;
+}
+.story-img-main img { width:100%;height:100%;object-fit:cover; }
+.story-img-accent {
+  position:absolute;bottom:-20px;right:-20px;
+  width:200px;height:180px;
+  border-radius:var(--radius-xl);overflow:hidden;
+  box-shadow:var(--shadow-xl);
+  border:4px solid white;
+}
+.story-img-accent img { width:100%;height:100%;object-fit:cover; }
+.story-years-badge {
+  position:absolute;top:24px;left:-20px;
+  background:var(--orange);color:white;
+  border-radius:var(--radius-lg);padding:16px 20px;
+  text-align:center;box-shadow:var(--shadow-lg);
+}
+.story-years-num{font-family:var(--font-display);font-size:2.2rem;font-weight:900;line-height:1;}
+.story-years-text{font-size:0.72rem;font-weight:700;opacity:0.9;margin-top:2px;}
+.story-right .section-label{margin-bottom:16px;}
+.story-right h2{margin-bottom:20px;}
+.story-right h2 span{color:var(--teal);}
+.story-right p{margin-bottom:16px;}
+.story-right p:last-of-type{margin-bottom:28px;}
+.story-signature{
+  font-family:'Georgia',serif;font-style:italic;
+  font-size:1.6rem;color:var(--navy);margin-bottom:4px;
+}
+.story-sig-name{font-size:0.78rem;color:var(--navy-40);font-weight:600;}
+
+/* ═══ VALUES ═══ */
+.values-section {
+  padding:100px 0;background:white;
+  position:relative;overflow:hidden;
+}
+.values-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 80% 50%,rgba(31,184,212,0.05) 0%,transparent 60%);
+  pointer-events:none;
+}
+.values-header{text-align:center;max-width:560px;margin:0 auto 60px;}
+.values-header .section-label{justify-content:center;margin-bottom:14px;}
+.values-header .section-label::before{display:none;}
+.values-header h2 span{color:var(--orange);}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.value-card{
+  background:var(--bg);
+  border:1.5px solid rgba(10,22,40,0.06);
+  border-radius:var(--radius-xl);padding:40px 32px;
+  position:relative;overflow:hidden;
+  transition:all 350ms var(--ease);cursor:default;
+}
+.value-card:hover{border-color:var(--teal);transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.value-card::before{
+  content:attr(data-num);
+  position:absolute;top:-10px;right:20px;
+  font-family:var(--font-display);font-size:6rem;font-weight:900;
+  color:rgba(31,184,212,0.06);line-height:1;
+  transition:color 350ms var(--ease);
+}
+.value-card:hover::before{color:rgba(31,184,212,0.12);}
+.value-icon{
+  width:56px;height:56px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:22px;transition:all 350ms var(--ease);
+}
+.value-icon svg{width:26px;height:26px;fill:white;}
+.value-card:hover .value-icon{transform:scale(1.1) rotate(-3deg);}
+.value-title{font-family:var(--font-display);font-size:1.25rem;font-weight:800;color:var(--navy);margin-bottom:12px;}
+.value-desc{font-size:0.875rem;line-height:1.7;color:var(--navy-60);}
+
+/* ═══ TEAM ═══ */
+.team-section{padding:100px 0;background:var(--bg);}
+.team-header{text-align:center;max-width:500px;margin:0 auto 60px;}
+.team-header .section-label{justify-content:center;margin-bottom:14px;}
+.team-header .section-label::before{display:none;}
+.team-header h2 span{color:var(--teal);}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.team-card{
+  background:white;border-radius:var(--radius-xl);
+  overflow:hidden;border:1.5px solid rgba(10,22,40,0.06);
+  text-align:center;
+  transition:all 350ms var(--ease);cursor:default;
+}
+.team-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(31,184,212,0.2);}
+.team-card-img{
+  height:200px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--teal-20),var(--teal-10));
+  display:flex;align-items:center;justify-content:center;
+}
+.team-avatar{
+  width:90px;height:90px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:2rem;font-weight:800;color:white;
+  border:4px solid rgba(255,255,255,0.6);
+}
+.team-card-body{padding:22px 20px;}
+.team-name{font-family:var(--font-display);font-size:1.05rem;font-weight:800;color:var(--navy);margin-bottom:4px;}
+.team-role{font-size:0.78rem;color:var(--teal);font-weight:600;margin-bottom:10px;}
+.team-desc{font-size:0.78rem;color:var(--navy-40);line-height:1.6;}
+
+/* ═══ BUILDERS SECTION ═══ */
+.about-builders{padding:100px 0;background:white;position:relative;}
+.about-builders::before{content:'';position:absolute;top:0;left:0;right:0;height:100%;background:radial-gradient(ellipse at 20% 50%,rgba(232,84,26,0.04) 0%,transparent 60%);pointer-events:none;}
+.about-builders-header{margin-bottom:52px;}
+.about-builders-header h2 span{color:var(--orange);}
+.builders-showcase{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.builder-showcase-card{
+  background:var(--bg);border:1.5px solid rgba(10,22,40,0.07);
+  border-radius:var(--radius-lg);padding:24px 20px;text-align:center;
+  transition:all var(--duration) var(--ease);cursor:default;
+}
+.builder-showcase-card:hover{border-color:var(--teal);background:white;box-shadow:var(--shadow);transform:translateY(-3px);}
+.builder-sc-initial{
+  width:52px;height:52px;border-radius:14px;
+  background:var(--navy);display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:1rem;font-weight:800;color:white;
+  margin:0 auto 14px;transition:background var(--duration) var(--ease);
+}
+.builder-showcase-card:hover .builder-sc-initial{background:var(--teal);}
+.builder-sc-name{font-family:var(--font-display);font-size:0.95rem;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.builder-sc-count{font-size:0.75rem;color:var(--teal);font-weight:600;}
+
+/* ═══ FINAL CTA ═══ */
+.about-cta{
+  padding:110px 0;background:var(--navy);
+  position:relative;overflow:hidden;
+  clip-path:polygon(0 0,100% 40px,100% 100%,0 100%);
+  margin-top:-40px;
+}
+.about-cta::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(31,184,212,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(31,184,212,0.06) 1px,transparent 1px);
+  background-size:60px 60px;pointer-events:none;
+}
+.about-cta-inner{position:relative;z-index:2;text-align:center;max-width:600px;margin:0 auto;}
+.about-cta h2{color:white;margin-bottom:16px;}
+.about-cta h2 span{color:var(--teal);}
+.about-cta p{color:rgba(255,255,255,0.6);margin-bottom:40px;font-size:1.05rem;}
+.about-cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+@media(max-width:1024px){
+  .about-hero{grid-template-columns:1fr;min-height:auto;}
+  .about-hero-left{padding:140px 28px 60px;}
+  .about-hero-right{height:320px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);}
+  .about-hero-float{display:none;}
+  .about-stats-content{grid-template-columns:repeat(2,1fr);}
+  .astat-item:nth-child(2){border-right:none;}
+  .story-inner{grid-template-columns:1fr;gap:48px;}
+  .story-img-main{height:320px;}
+  .story-img-accent{display:none;}
+  .values-grid{grid-template-columns:1fr;}
+  .team-grid{grid-template-columns:repeat(2,1fr);}
+  .builders-showcase{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:600px){
+  .team-grid{grid-template-columns:1fr;}
+  .builders-showcase{grid-template-columns:repeat(2,1fr);}
+}
+  </style>
+</head>
+<body>
+
+
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo.png" alt="Arrow Properties">
+      <div class="nav-logo-text">Arrow Properties<small>Your Path to a New Home</small></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="properties.html">Properties</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="contact.html" class="btn btn-primary" style="padding:9px 20px;font-size:0.82rem;">Get in Touch</a>
+      <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="about-hero">
+  <div class="about-hero-left">
+    <div class="about-hero-eyebrow">Our Story</div>
+    <h1>We Don't Just Find<br>Properties. We Find<br><em>Homes.</em></h1>
+    <p>Since 2016, Arrow Properties has been Lucknow's most trusted real estate guide — connecting people with spaces they'll love for a lifetime.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;animation:fadeSlideUp 0.8s 0.3s var(--ease) both;">
+      <a href="properties.html" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Browse Properties
+      </a>
+      <a href="contact.html" class="btn btn-outline">
+        Talk to Us
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="about-hero-right">
+    <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=85&auto=format&fit=crop" alt="Arrow Properties Team">
+    <div class="about-hero-right-overlay"></div>
+    <div class="about-hero-float">
+      <div class="about-float-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div>
+        <div class="about-float-label">Families Served</div>
+        <div class="about-float-val">500+ Happy Buyers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="about-stats-band">
+  <div class="about-stats-inner">
+    <div class="container">
+      <div class="about-stats-content">
+        <div class="astat-item"><div class="astat-num" data-target="8" data-suffix="+">0</div><div class="astat-label">Years of Excellence</div></div>
+        <div class="astat-item"><div class="astat-num" data-target="500" data-suffix="+">0</div><div class="astat-label">Happy Families</div></div>
+        <div class="astat-item"><div class="astat-num" data-target="250" data-suffix="+">0</div><div class="astat-label">Properties Sold</div></div>
+        <div class="astat-item"><div class="astat-num" data-target="15" data-suffix="+">0</div><div class="astat-label">Builder Partners</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OUR STORY -->
+<section class="story-section">
+  <div class="container">
+    <div class="story-inner">
+      <div class="story-img-wrap reveal">
+        <div class="story-img-main">
+          <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&q=80&auto=format&fit=crop" alt="Our team at work" loading="lazy">
+        </div>
+        <div class="story-img-accent">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=80&auto=format&fit=crop" alt="Property" loading="lazy">
+        </div>
+        <div class="story-years-badge">
+          <div class="story-years-num">8+</div>
+          <div class="story-years-text">Years of<br>Trust</div>
+        </div>
+      </div>
+
+      <div class="story-right reveal reveal-delay-2">
+        <div class="section-label">Our Story</div>
+        <h2>Born From a Simple <span>Frustration</span></h2>
+        <p>It started with a personal experience. Our founder, looking to buy a property in Lucknow, found the market confusing, opaque, and full of brokers who cared more about commissions than clients.</p>
+        <p>That frustration became Arrow Properties — a brokerage built on a single principle: treat every buyer the way you'd want to be treated when making the biggest financial decision of your life.</p>
+        <p>Eight years later, we've helped 500+ families and investors find spaces they love — working exclusively with verified builders like Shalimar Group and DPS to ensure every property meets our standards before it reaches you.</p>
+        <div class="story-signature">Rajan Kapoor</div>
+        <div class="story-sig-name">Founder, Arrow Properties</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section">
+  <div class="container">
+    <div class="values-header reveal">
+      <div class="section-label">What We Stand For</div>
+      <h2>Our <span>Three</span> Core Values</h2>
+      <p style="margin-top:12px;">Every decision we make — from which builders we partner with to how we handle your enquiry — comes back to these three principles.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal" data-num="01">
+        <div class="value-icon" style="background:var(--teal);">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="value-title">Transparency</div>
+        <p class="value-desc">No hidden charges, no inflated prices, no vague timelines. You deserve to know everything — and we make sure you do. Every property comes with full disclosure of pricing, builder background, and legal status.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-1" data-num="02">
+        <div class="value-icon" style="background:var(--orange);">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <div class="value-title">Genuine Care</div>
+        <p class="value-desc">We're not motivated by closing the fastest deal. We're motivated by finding you the right property. If something isn't right for you, we'll say so — even if it costs us the sale.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-2" data-num="03">
+        <div class="value-icon" style="background:var(--teal);">
+          <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <div class="value-title">Real Results</div>
+        <p class="value-desc">Talk is cheap. We measure our success by one thing: did you get your keys? Our end-to-end service ensures we're with you from the first site visit through to possession day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section" id="team">
+  <div class="container">
+    <div class="team-header reveal">
+      <div class="section-label">The People Behind Arrow</div>
+      <h2>Meet Our <span>Team</span></h2>
+      <p style="margin-top:12px;">A small, dedicated team of real estate professionals who care deeply about getting you into your perfect property.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-card-img">
+          <div class="team-avatar" style="background:var(--teal);">RK</div>
+        </div>
+        <div class="team-card-body">
+          <div class="team-name">Rajan Kapoor</div>
+          <div class="team-role">Founder & Director</div>
+          <p class="team-desc">8+ years in Lucknow real estate. Built Arrow Properties from a one-man operation to a full brokerage with 15+ builder partnerships.</p>
+        </div>
+      </div>
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-card-img">
+          <div class="team-avatar" style="background:var(--orange);">PS</div>
+        </div>
+        <div class="team-card-body">
+          <div class="team-name">Priya Sharma</div>
+          <div class="team-role">Senior Property Advisor</div>
+          <p class="team-desc">Specialist in luxury and high-end residential. Known for her ability to match buyers with properties they didn't even know they were looking for.</p>
+        </div>
+      </div>
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-card-img">
+          <div class="team-avatar" style="background:#6366f1;">AV</div>
+        </div>
+        <div class="team-card-body">
+          <div class="team-name">Arjun Verma</div>
+          <div class="team-role">Commercial Property Expert</div>
+          <p class="team-desc">6 years specialising in commercial real estate — office spaces, retail, and mixed-use developments. Sharp eye for ROI-positive opportunities.</p>
+        </div>
+      </div>
+      <div class="team-card reveal reveal-delay-3">
+        <div class="team-card-img">
+          <div class="team-avatar" style="background:#0ea5e9;">NS</div>
+        </div>
+        <div class="team-card-body">
+          <div class="team-name">Neha Singh</div>
+          <div class="team-role">Client Relations Manager</div>
+          <p class="team-desc">The backbone of the buyer experience. Ensures every client feels informed, supported, and heard throughout their entire journey.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILDERS -->
+<section class="about-builders" id="builders">
+  <div class="container">
+    <div class="about-builders-header reveal">
+      <div class="section-label">Builder Network</div>
+      <h2>Properties From Builders <span>You Can Trust</span></h2>
+      <p style="max-width:520px;margin-top:12px;">We don't list every builder — we list the right ones. Every partner in our network has been personally vetted for quality, legal compliance, and track record.</p>
+    </div>
+    <div class="builders-showcase">
+      <div class="builder-showcase-card reveal">
+        <div class="builder-sc-initial">SG</div>
+        <div class="builder-sc-name">Shalimar Group</div>
+        <div class="builder-sc-count">42 Projects · Est. 1975</div>
+      </div>
+      <div class="builder-showcase-card reveal reveal-delay-1">
+        <div class="builder-sc-initial">DPS</div>
+        <div class="builder-sc-name">DPS Builders</div>
+        <div class="builder-sc-count">38 Projects · Est. 1988</div>
+      </div>
+      <div class="builder-showcase-card reveal reveal-delay-2">
+        <div class="builder-sc-initial">AH</div>
+        <div class="builder-sc-name">Ansal Housing</div>
+        <div class="builder-sc-count">55 Projects · Est. 1967</div>
+      </div>
+      <div class="builder-showcase-card reveal reveal-delay-3">
+        <div class="builder-sc-initial">EL</div>
+        <div class="builder-sc-name">Eldeco Group</div>
+        <div class="builder-sc-count">31 Projects · Est. 1975</div>
+      </div>
+      <div class="builder-showcase-card reveal">
+        <div class="builder-sc-initial">OM</div>
+        <div class="builder-sc-name">Omaxe Ltd.</div>
+        <div class="builder-sc-count">28 Projects · Est. 1987</div>
+      </div>
+      <div class="builder-showcase-card reveal reveal-delay-1">
+        <div class="builder-sc-initial">GR</div>
+        <div class="builder-sc-name">Gaursons India</div>
+        <div class="builder-sc-count">22 Projects · Est. 1995</div>
+      </div>
+      <div class="builder-showcase-card reveal reveal-delay-2">
+        <div class="builder-sc-initial">GD</div>
+        <div class="builder-sc-name">Godrej Properties</div>
+        <div class="builder-sc-count">18 Projects · Est. 1990</div>
+      </div>
+      <div class="builder-showcase-card reveal reveal-delay-3">
+        <div class="builder-sc-initial">TH</div>
+        <div class="builder-sc-name">Tata Housing</div>
+        <div class="builder-sc-count">15 Projects · Est. 1984</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="about-cta">
+  <div class="container">
+    <div class="about-cta-inner">
+      <div class="section-label reveal" style="justify-content:center;color:rgba(255,255,255,0.5);">Let's Work Together</div>
+      <h2 class="reveal reveal-delay-1">Ready to Find Your <span>Perfect Property?</span></h2>
+      <p class="reveal reveal-delay-2">Our team is ready to listen, understand, and guide you — no pressure, no sales tactics. Just honest help.</p>
+      <div class="about-cta-btns reveal reveal-delay-3">
+        <a href="properties.html" class="btn btn-primary">Browse Properties</a>
+        <a href="contact.html" class="btn btn-orange">Get in Touch</a>
+        <a href="https://wa.me/919999999999" class="btn btn-outline-white" target="_blank">WhatsApp Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><img src="assets/logo.png" alt="Arrow Properties"><div class="footer-logo-text">Arrow Properties<small>Your Path to a New Home</small></div></div>
+        <p class="footer-tagline">A premium real estate brokerage connecting buyers with extraordinary properties from builders you can trust.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" class="footer-social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" class="footer-social-btn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Explore</h5><ul class="footer-links"><li><a href="properties.html?type=residential">Residential</a></li><li><a href="properties.html?type=luxury">Luxury</a></li><li><a href="properties.html?type=commercial">Commercial</a></li></ul></div>
+      <div class="footer-col"><h5>Company</h5><ul class="footer-links"><li><a href="about.html">About Us</a></li><li><a href="about.html#team">Our Team</a></li><li><a href="about.html#builders">Builder Partners</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+      <div class="footer-col"><h5>Reach Us</h5><div class="footer-contact-item"><div class="footer-contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 012 4.18 2 2 0 014 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6z"/></svg></div><a href="tel:+919999999999">+91 99999 99999</a></div><div class="footer-contact-item" style="margin-top:10px;"><div class="footer-contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><a href="mailto:hello@arrowproperties.in">hello@arrowproperties.in</a></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 Arrow Properties. All rights reserved.</span><span>Designed with ♥ for homebuyers</span></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919999999999" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413zM12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.126 1.534 5.862L0 24l6.306-1.654A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+</a>
+<script src="js/main.js"></script>
+</body>
+</html>

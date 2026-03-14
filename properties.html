@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Properties — Arrow Properties</title>
+  <meta name="description" content="Browse 250+ residential, commercial and luxury properties from top builders. Filter by location, type, and budget.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+
+/* ═══ PAGE HERO ═══ */
+.props-hero {
+  padding: 150px 0 64px;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+.props-hero::after {
+  content: '';
+  position: absolute;
+  top: -80px; right: -100px;
+  width: 480px; height: 480px;
+  background: radial-gradient(circle, rgba(31,184,212,0.09) 0%, transparent 70%);
+  pointer-events: none;
+}
+.props-hero-inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.props-hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+.props-hero h1 span { color: var(--teal); }
+.props-hero p { max-width: 440px; margin-top: 12px; }
+.props-count-badge {
+  background: var(--teal);
+  color: white;
+  border-radius: var(--radius-lg);
+  padding: 20px 30px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.props-count-badge .num {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.props-count-badge .label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+}
+
+/* ═══ FILTER BAR ═══ */
+.filter-bar-wrap {
+  position: sticky;
+  top: 80px;
+  z-index: 100;
+  padding: 16px 0;
+  background: rgba(244,248,255,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(10,22,40,0.06);
+  box-shadow: 0 4px 20px rgba(10,22,40,0.05);
+}
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Type filter pills */
+.filter-type-group {
+  display: flex;
+  gap: 6px;
+  background: white;
+  border: 1px solid rgba(10,22,40,0.08);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+}
+.filter-btn {
+  padding: 7px 18px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy-60);
+  cursor: none;
+  transition: all var(--duration) var(--ease);
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--teal);
+  color: white;
+}
+
+/* Select dropdowns */
+.filter-select {
+  background: white;
+  border: 1.5px solid rgba(10,22,40,0.1);
+  border-radius: var(--radius-pill);
+  padding: 8px 18px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--navy);
+  cursor: pointer;
+  outline: none;
+  transition: border-color var(--duration) var(--ease);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230A1628' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+.filter-select:focus { border-color: var(--teal); }
+
+.filter-bar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.sort-label { font-size: 0.78rem; color: var(--navy-40); white-space: nowrap; }
+
+/* View toggle */
+.view-toggle {
+  display: flex;
+  background: white;
+  border: 1px solid rgba(10,22,40,0.08);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  gap: 2px;
+}
+.view-btn {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-pill);
+  display: flex; align-items: center; justify-content: center;
+  cursor: none;
+  transition: all var(--duration) var(--ease);
+}
+.view-btn.active { background: var(--teal); }
+.view-btn svg { width: 14px; height: 14px; stroke: var(--navy-40); fill: none; stroke-width: 2; }
+.view-btn.active svg { stroke: white; }
+
+/* ═══ MAIN LAYOUT ═══ */
+.props-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  padding: 40px 0 80px;
+  align-items: start;
+}
+
+/* ═══ SIDEBAR ═══ */
+.sidebar {
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  border: 1.5px solid rgba(10,22,40,0.06);
+  position: sticky;
+  top: 160px;
+}
+.sidebar-title {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--navy);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sidebar-reset {
+  font-size: 0.72rem;
+  color: var(--teal);
+  cursor: none;
+  font-weight: 600;
+  transition: opacity var(--duration) var(--ease);
+}
+.sidebar-reset:hover { opacity: 0.7; }
+.sidebar-group { margin-bottom: 28px; }
+.sidebar-group-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--navy-40);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+.sidebar-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  cursor: none;
+}
+.sidebar-check input[type="checkbox"] {
+  width: 16px; height: 16px;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+.sidebar-check label {
+  font-size: 0.875rem;
+  color: var(--navy);
+  cursor: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+}
+.sidebar-check label span {
+  font-size: 0.72rem;
+  background: var(--teal-10);
+  color: var(--teal);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+}
+.sidebar-divider { height: 1px; background: rgba(10,22,40,0.07); margin: 4px 0 20px; }
+
+/* Range slider */
+.budget-slider-wrap { padding: 4px 0; }
+.budget-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--navy-40);
+  margin-bottom: 10px;
+}
+.budget-value {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--teal);
+  height: 4px;
+  cursor: pointer;
+}
+
+/* BHK chips */
+.bhk-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.bhk-chip {
+  padding: 5px 14px;
+  border: 1.5px solid rgba(10,22,40,0.12);
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--navy-60);
+  cursor: none;
+  transition: all var(--duration) var(--ease);
+}
+.bhk-chip.active, .bhk-chip:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: var(--teal-10);
+}
+.apply-btn {
+  width: 100%;
+  background: var(--teal);
+  color: white;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 12px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: none;
+  transition: all var(--duration) var(--ease);
+  margin-top: 4px;
+}
+.apply-btn:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+/* ═══ PROPERTIES GRID ═══ */
+.props-grid-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.props-result-count {
+  font-size: 0.875rem;
+  color: var(--navy-40);
+}
+.props-result-count strong { color: var(--navy); }
+.props-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.load-more-wrap {
+  text-align: center;
+  margin-top: 40px;
+}
+.load-more-btn {
+  background: white;
+  border: 1.5px solid rgba(10,22,40,0.12);
+  border-radius: var(--radius-pill);
+  padding: 13px 40px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: none;
+  transition: all var(--duration) var(--ease);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.load-more-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-10); }
+.load-more-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+/* Active filter tags */
+.active-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.active-filter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--teal-10);
+  border: 1px solid rgba(31,184,212,0.3);
+  color: var(--teal);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: none;
+}
+.active-filter-tag button {
+  width: 16px; height: 16px;
+  background: var(--teal);
+  border-radius: 50%;
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.6rem;
+  cursor: none;
+  padding: 0;
+  line-height: 1;
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 1024px) {
+  .props-layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+  .props-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .props-grid { grid-template-columns: 1fr; }
+  .filter-bar { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+  .filter-type-group { flex-shrink: 0; }
+}
+  </style>
+</head>
+<body>
+
+
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo.png" alt="Arrow Properties">
+      <div class="nav-logo-text">Arrow Properties<small>Your Path to a New Home</small></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="properties.html" class="active">Properties</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="contact.html" class="btn btn-primary" style="padding:9px 20px;font-size:0.82rem;">Get in Touch</a>
+      <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="props-hero">
+  <div class="container">
+    <div class="props-hero-inner">
+      <div>
+        <div class="section-label">All Listings</div>
+        <h1>Explore <span>Properties</span></h1>
+        <p>Browse our full inventory — residential homes, luxury villas, and commercial spaces from trusted builders.</p>
+      </div>
+      <div class="props-count-badge">
+        <div class="num">250+</div>
+        <div class="label">Active Listings</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER BAR (sticky) -->
+<div class="filter-bar-wrap">
+  <div class="container">
+    <div class="filter-bar">
+      <div class="filter-type-group">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="residential">Residential</button>
+        <button class="filter-btn" data-filter="luxury">Luxury</button>
+        <button class="filter-btn" data-filter="commercial">Commercial</button>
+      </div>
+      <select class="filter-select">
+        <option>All Builders</option>
+        <option>Shalimar Group</option>
+        <option>DPS Group</option>
+        <option>Ansal Housing</option>
+        <option>Eldeco Group</option>
+        <option>Omaxe Ltd.</option>
+      </select>
+      <select class="filter-select">
+        <option>Any Status</option>
+        <option>Ready to Move</option>
+        <option>Under Construction</option>
+        <option>New Launch</option>
+      </select>
+      <div class="filter-bar-right">
+        <span class="sort-label">Sort:</span>
+        <select class="filter-select">
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Newest First</option>
+          <option>Most Popular</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="container">
+  <div class="props-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-title">
+        Filters
+        <span class="sidebar-reset">Reset All</span>
+      </div>
+
+      <!-- Type -->
+      <div class="sidebar-group">
+        <div class="sidebar-group-label">Property Type</div>
+        <div class="sidebar-check"><input type="checkbox" id="res" checked><label for="res">Residential <span>120</span></label></div>
+        <div class="sidebar-check"><input type="checkbox" id="lux"><label for="lux">Luxury <span>60</span></label></div>
+        <div class="sidebar-check"><input type="checkbox" id="com"><label for="com">Commercial <span>70</span></label></div>
+      </div>
+      <div class="sidebar-divider"></div>
+
+      <!-- Budget -->
+      <div class="sidebar-group">
+        <div class="sidebar-group-label">Budget</div>
+        <div class="budget-slider-wrap">
+          <div class="budget-value" id="budgetLabel">₹50L</div>
+          <div class="budget-labels"><span>₹20L</span><span>₹5Cr+</span></div>
+          <input type="range" id="budgetRange" min="20" max="500" value="50" step="5">
+        </div>
+      </div>
+      <div class="sidebar-divider"></div>
+
+      <!-- BHK -->
+      <div class="sidebar-group">
+        <div class="sidebar-group-label">BHK Configuration</div>
+        <div class="bhk-chips">
+          <div class="bhk-chip">1 BHK</div>
+          <div class="bhk-chip active">2 BHK</div>
+          <div class="bhk-chip active">3 BHK</div>
+          <div class="bhk-chip">4 BHK</div>
+          <div class="bhk-chip">4+ BHK</div>
+          <div class="bhk-chip">Studio</div>
+        </div>
+      </div>
+      <div class="sidebar-divider"></div>
+
+      <!-- Status -->
+      <div class="sidebar-group">
+        <div class="sidebar-group-label">Status</div>
+        <div class="sidebar-check"><input type="checkbox" id="ready"><label for="ready">Ready to Move <span>85</span></label></div>
+        <div class="sidebar-check"><input type="checkbox" id="uc"><label for="uc">Under Construction <span>110</span></label></div>
+        <div class="sidebar-check"><input type="checkbox" id="nl"><label for="nl">New Launch <span>55</span></label></div>
+      </div>
+      <div class="sidebar-divider"></div>
+
+      <!-- Builder -->
+      <div class="sidebar-group">
+        <div class="sidebar-group-label">Builder</div>
+        <div class="sidebar-check"><input type="checkbox" id="shalimar"><label for="shalimar">Shalimar Group <span>42</span></label></div>
+        <div class="sidebar-check"><input type="checkbox" id="dps"><label for="dps">DPS Group <span>38</span></label></div>
+        <div class="sidebar-check"><input type="checkbox" id="ansal"><label for="ansal">Ansal Housing <span>31</span></label></div>
+        <div class="sidebar-check"><input type="checkbox" id="eldeco"><label for="eldeco">Eldeco Group <span>28</span></label></div>
+        <div class="sidebar-check"><input type="checkbox" id="omaxe"><label for="omaxe">Omaxe Ltd. <span>22</span></label></div>
+      </div>
+
+      <button class="apply-btn">Apply Filters</button>
+    </aside>
+
+    <!-- GRID -->
+    <div>
+      <div class="props-grid-header">
+        <div class="props-result-count">Showing <strong>24</strong> of <strong>250+</strong> properties</div>
+      </div>
+      <div class="active-filters">
+        <div class="active-filter-tag">Residential <button>×</button></div>
+        <div class="active-filter-tag">2–3 BHK <button>×</button></div>
+      </div>
+      <div class="props-grid">
+
+        <!-- Property 1 -->
+        <a href="property-detail.html" class="property-card filterable reveal" data-type="residential">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80&auto=format&fit=crop" alt="" loading="lazy">
+            <div class="card-ribbon">New Launch</div>
+            <div class="card-builder-badge">By Shalimar Group</div>
+          </div>
+          <div class="card-body">
+            <div class="card-price"><sup>₹</sup>85<span> Lakhs onwards</span></div>
+            <div class="card-title">Skyline Residences</div>
+            <div class="card-meta">
+              <span class="card-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>3 BHK</span>
+              <span class="card-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>1,480 sq.ft</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Gomti Nagar</span>
+              <span class="card-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Property 2 -->
+        <a href="property-detail.html" class="property-card filterable reveal reveal-delay-1" data-type="luxury">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80&auto=format&fit=crop" alt="" loading="lazy">
+            <div class="card-ribbon">Luxury</div>
+            <div class="card-builder-badge">By DPS Group</div>
+          </div>
+          <div class="card-body">
+            <div class="card-price"><sup>₹</sup>2.4<span> Crore</span></div>
+            <div class="card-title">The Crown Villa</div>
+            <div class="card-meta">
+              <span class="card-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>4 BHK</span>
+              <span class="card-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>3,200 sq.ft</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Hazratganj</span>
+              <span class="card-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Property 3 -->
+        <a href="property-detail.html" class="property-card filterable reveal" data-type="commercial">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80&auto=format&fit=crop" alt="" loading="lazy">
+            <div class="card-ribbon">Commercial</div>
+            <div class="card-builder-badge">By Ansal Housing</div>
+          </div>
+          <div class="card-body">
+            <div class="card-price"><sup>₹</sup>1.1<span> Crore</span></div>
+            <div class="card-title">Arrow Business Hub</div>
+            <div class="card-meta">
+              <span class="card-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/></svg>Office Space</span>
+              <span class="card-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>1,200 sq.ft</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Vibhuti Khand</span>
+              <span class="card-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Property 4 -->
+        <a href="property-detail.html" class="property-card filterable reveal reveal-delay-1" data-type="residential">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=80&auto=format&fit=crop" alt="" loading="lazy">
+            <div class="card-ribbon" style="background:var(--teal)">Ready to Move</div>
+            <div class="card-builder-badge">By Eldeco Group</div>
+          </div>
+          <div class="card-body">
+            <div class="card-price"><sup>₹</sup>62<span> Lakhs</span></div>
+            <div class="card-title">Green Valley Apartments</div>
+            <div class="card-meta">
+              <span class="card-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>2 BHK</span>
+              <span class="card-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>1,050 sq.ft</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Aliganj, Lucknow</span>
+              <span class="card-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Property 5 -->
+        <a href="property-detail.html" class="property-card filterable reveal" data-type="luxury">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80&auto=format&fit=crop" alt="" loading="lazy">
+            <div class="card-ribbon">Luxury</div>
+            <div class="card-builder-badge">By Omaxe Ltd.</div>
+          </div>
+          <div class="card-body">
+            <div class="card-price"><sup>₹</sup>3.8<span> Crore</span></div>
+            <div class="card-title">Prestige Heights Penthouse</div>
+            <div class="card-meta">
+              <span class="card-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>5 BHK</span>
+              <span class="card-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>4,800 sq.ft</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Mahanagar, Lucknow</span>
+              <span class="card-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Property 6 -->
+        <a href="property-detail.html" class="property-card filterable reveal reveal-delay-1" data-type="residential">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=600&q=80&auto=format&fit=crop" alt="" loading="lazy">
+            <div class="card-ribbon" style="background:var(--teal)">Ready to Move</div>
+            <div class="card-builder-badge">By Gaursons</div>
+          </div>
+          <div class="card-body">
+            <div class="card-price"><sup>₹</sup>74<span> Lakhs</span></div>
+            <div class="card-title">Gaur City Residences</div>
+            <div class="card-meta">
+              <span class="card-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>3 BHK</span>
+              <span class="card-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>1,320 sq.ft</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Indira Nagar, Lucknow</span>
+              <span class="card-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+      <div class="load-more-wrap">
+        <button class="load-more-btn">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Load More Properties
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="assets/logo.png" alt="Arrow Properties">
+          <div class="footer-logo-text">Arrow Properties<small>Your Path to a New Home</small></div>
+        </div>
+        <p class="footer-tagline">A premium real estate brokerage connecting buyers with extraordinary properties from builders you can trust.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" class="footer-social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" class="footer-social-btn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Explore</h5><ul class="footer-links"><li><a href="properties.html?type=residential">Residential</a></li><li><a href="properties.html?type=luxury">Luxury</a></li><li><a href="properties.html?type=commercial">Commercial</a></li><li><a href="properties.html?filter=ready">Ready to Move</a></li></ul></div>
+      <div class="footer-col"><h5>Company</h5><ul class="footer-links"><li><a href="about.html">About Us</a></li><li><a href="about.html#team">Our Team</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+      <div class="footer-col">
+        <h5>Reach Us</h5>
+        <div class="footer-contact-item"><div class="footer-contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 012 4.18 2 2 0 014 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 18z"/></svg></div><a href="tel:+919999999999">+91 99999 99999</a></div>
+        <div class="footer-contact-item"><div class="footer-contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><a href="mailto:hello@arrowproperties.in">hello@arrowproperties.in</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 Arrow Properties. All rights reserved.</span><span>Designed with ♥ for homebuyers</span></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919999999999" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413zM12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.126 1.534 5.862L0 24l6.306-1.654A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+</a>
+
+<script src="js/main.js"></script>
+<script>
+  // BHK chip toggle
+  document.querySelectorAll('.bhk-chip').forEach(chip => {
+    chip.addEventListener('click', () => chip.classList.toggle('active'));
+  });
+</script>
+</body>
+</html>

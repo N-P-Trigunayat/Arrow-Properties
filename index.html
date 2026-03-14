@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arrow Properties — Your Path to a New Home</title>
+  <meta name="description" content="Arrow Properties is a premium real estate brokerage offering residential, commercial and luxury properties from top builders.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+
+/* ═══════════════════════════════
+   HERO
+═══════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--nav-height, 72px);
+  background: var(--bg);
+}
+
+/* subtle dot grid */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(31,184,212,0.18) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 70% 70% at 30% 50%, black 0%, transparent 100%);
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 60px 80px 48px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--teal-10);
+  border: 1px solid rgba(31,184,212,0.2);
+  border-radius: var(--radius-pill);
+  padding: 6px 16px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 28px;
+  width: fit-content;
+  animation: fadeSlideUp 0.8s var(--ease) both;
+}
+.hero-eyebrow .dot {
+  width: 7px; height: 7px;
+  background: var(--teal);
+  border-radius: 50%;
+  animation: blink 1.6s ease infinite;
+}
+@keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+@keyframes fadeSlideUp {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.035em;
+  color: var(--navy);
+  margin-bottom: 24px;
+  animation: fadeSlideUp 0.8s 0.1s var(--ease) both;
+}
+.hero-headline .thin { font-weight: 300; }
+.hero-headline .accent { color: var(--orange); display: block; }
+.hero-headline .teal { color: var(--teal); }
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--navy-60);
+  max-width: 420px;
+  line-height: 1.7;
+  margin-bottom: 36px;
+  animation: fadeSlideUp 0.8s 0.2s var(--ease) both;
+}
+
+/* Search bar */
+.hero-search {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1.5px solid rgba(10,22,40,0.1);
+  border-radius: var(--radius-pill);
+  padding: 6px 6px 6px 20px;
+  box-shadow: var(--shadow);
+  max-width: 480px;
+  margin-bottom: 32px;
+  animation: fadeSlideUp 0.8s 0.3s var(--ease) both;
+  transition: border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+}
+.hero-search:focus-within {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(31,184,212,0.1), var(--shadow);
+}
+.hero-search svg {
+  width: 18px; height: 18px;
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 2;
+  flex-shrink: 0;
+  margin-right: 10px;
+}
+.hero-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--navy);
+}
+.hero-search input::placeholder { color: var(--navy-40); }
+.hero-search button {
+  background: var(--teal);
+  color: white;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 10px 24px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: none;
+  transition: background var(--duration) var(--ease), transform var(--duration) var(--ease);
+}
+.hero-search button:hover { background: var(--teal-dark); transform: scale(1.02); }
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  animation: fadeSlideUp 0.8s 0.4s var(--ease) both;
+}
+.hero-tag {
+  background: white;
+  border: 1.5px solid rgba(10,22,40,0.1);
+  border-radius: var(--radius-pill);
+  padding: 5px 14px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--navy-60);
+  cursor: none;
+  transition: all var(--duration) var(--ease);
+}
+.hero-tag:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-10); }
+
+/* Hero right — diagonal clipped image */
+.hero-right {
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+  animation: heroImgReveal 1.2s 0.3s var(--ease) both;
+}
+@keyframes heroImgReveal {
+  from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); opacity: 0; }
+  to   { clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%); opacity: 1; }
+}
+.hero-right img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transform-origin: center;
+  animation: subtleZoom 20s ease-in-out infinite alternate;
+}
+@keyframes subtleZoom {
+  from { transform: scale(1.0); }
+  to   { transform: scale(1.06); }
+}
+.hero-right-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right, rgba(244,248,255,0.3) 0%, transparent 40%
+  ),linear-gradient(
+    to bottom, rgba(10,22,40,0.1) 0%, transparent 40%, rgba(10,22,40,0.5) 100%
+  );
+}
+.hero-floating-card {
+  position: absolute;
+  bottom: 40px; left: -10px;
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-xl);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: fadeSlideUp 1s 1s var(--ease) both;
+}
+.hero-fc-icon {
+  width: 46px; height: 46px;
+  background: var(--orange-10);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-fc-icon svg { width: 22px; height: 22px; fill: var(--orange); }
+.hero-fc-label { font-size: 0.72rem; color: var(--navy-40); font-weight: 500; }
+.hero-fc-value { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: var(--navy); }
+
+.hero-badge {
+  position: absolute;
+  top: 60px; left: 30px;
+  background: var(--teal);
+  color: white;
+  border-radius: var(--radius-lg);
+  padding: 14px 20px;
+  animation: fadeSlideUp 1s 1.2s var(--ease) both;
+  text-align: center;
+}
+.hero-badge-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.hero-badge-text { font-size: 0.7rem; font-weight: 600; opacity: 0.85; margin-top: 2px; }
+
+/* ═══════════════════════════════
+   STATS BAND
+═══════════════════════════════ */
+.stats-band {
+  background: var(--teal);
+  padding: 0;
+  position: relative;
+  z-index: 3;
+  margin: 0;
+}
+.stats-band-inner {
+  transform: skewY(-3.5deg);
+  background: var(--teal);
+  padding: 52px 0;
+}
+.stats-band-content {
+  transform: skewY(3.5deg);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  text-align: center;
+}
+.stat-item {
+  padding: 8px 24px;
+  border-right: 1px solid rgba(255,255,255,0.2);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.5vw, 3rem);
+  font-weight: 900;
+  color: white;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.75);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.stat-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.6);
+  margin-top: 4px;
+}
+.stat-arrow svg { width: 12px; height: 12px; fill: rgba(255,255,255,0.6); }
+
+/* ═══════════════════════════════
+   COLLECTIONS
+═══════════════════════════════ */
+.collections {
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+.collections-header {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 60px;
+}
+.collections-header .section-label { justify-content: center; }
+.collections-header .section-label::before { display: none; }
+.collections-header .section-label::after {
+  content: '';
+  width: 28px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--teal));
+}
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.collection-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  height: 380px;
+  cursor: none;
+  transition: transform 350ms var(--ease), box-shadow 350ms var(--ease);
+}
+.collection-card:hover { transform: translateY(-8px) scale(1.01); box-shadow: var(--shadow-xl); }
+.collection-card img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--ease);
+}
+.collection-card:hover img { transform: scale(1.07); }
+.collection-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,22,40,0.88) 0%, rgba(10,22,40,0.2) 60%, transparent 100%);
+  transition: background 350ms var(--ease);
+}
+.collection-card:hover .collection-card-overlay {
+  background: linear-gradient(to top, rgba(10,22,40,0.92) 0%, rgba(10,22,40,0.35) 60%, transparent 100%);
+}
+.collection-card-body {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 28px;
+}
+.collection-icon {
+  width: 46px; height: 46px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  backdrop-filter: blur(8px);
+  transition: background var(--duration) var(--ease);
+}
+.collection-card:hover .collection-icon { background: var(--teal); border-color: var(--teal); }
+.collection-icon svg { width: 22px; height: 22px; fill: white; }
+.collection-label {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 4px;
+}
+.collection-count {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 16px;
+}
+.collection-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: white;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 300ms var(--ease);
+}
+.collection-card:hover .collection-arrow { opacity: 1; transform: translateY(0); }
+.collection-arrow svg { width: 14px; height: 14px; fill: white; }
+
+/* diagonal top edge on this section */
+.collections::before {
+  content: '';
+  position: absolute;
+  top: -30px; left: 0; right: 0;
+  height: 60px;
+  background: var(--teal);
+  clip-path: polygon(0 0, 100% 100%, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════
+   FEATURED PROPERTIES
+═══════════════════════════════ */
+.featured-props {
+  padding: 100px 0;
+  background: white;
+  position: relative;
+}
+.featured-props::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 100%;
+  background: radial-gradient(ellipse at 80% 20%, rgba(31,184,212,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+.featured-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 52px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.featured-header h2 span { color: var(--orange); }
+.featured-header p { max-width: 380px; margin-top: 10px; }
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+/* staggered height — middle card elevated */
+.featured-grid .property-card:nth-child(2) { margin-top: -32px; }
+
+/* ═══════════════════════════════
+   HOW ARROW WORKS
+═══════════════════════════════ */
+.how-works {
+  padding: 110px 0;
+  position: relative;
+  overflow: hidden;
+}
+.how-works::before {
+  content: '';
+  position: absolute;
+  bottom: -120px; right: -120px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(232,84,26,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+.how-works-header {
+  text-align: center;
+  max-width: 520px;
+  margin: 0 auto 70px;
+}
+.how-works-header h2 em {
+  font-style: normal;
+  color: var(--teal);
+}
+.steps-row {
+  display: grid;
+  grid-template-columns: 1fr 80px 1fr 80px 1fr;
+  align-items: center;
+  gap: 0;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.step-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step-connector svg { width: 60px; height: 24px; }
+.step-card {
+  text-align: center;
+  padding: 40px 24px;
+  background: white;
+  border-radius: var(--radius-xl);
+  border: 1.5px solid rgba(10,22,40,0.06);
+  position: relative;
+  transition: all 350ms var(--ease);
+  cursor: default;
+}
+.step-card:hover {
+  border-color: var(--teal);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+.step-number {
+  position: absolute;
+  top: -18px; left: 50%;
+  transform: translateX(-50%);
+  width: 36px; height: 36px;
+  background: var(--teal);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: white;
+}
+.step-icon {
+  width: 64px; height: 64px;
+  margin: 0 auto 18px;
+  background: var(--teal-10);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step-card:hover .step-icon { background: var(--teal); }
+.step-icon svg { width: 28px; height: 28px; fill: var(--teal); transition: fill var(--duration) var(--ease); }
+.step-card:hover .step-icon svg { fill: white; }
+.step-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.step-desc {
+  font-size: 0.875rem;
+  color: var(--navy-60);
+  line-height: 1.65;
+}
+
+/* ═══════════════════════════════
+   BUILDER WALL
+═══════════════════════════════ */
+.builder-wall {
+  padding: 90px 0;
+  background: rgba(31,184,212,0.04);
+  position: relative;
+  overflow: hidden;
+}
+.builder-wall::before,
+.builder-wall::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+.builder-wall::before { left: 0; background: linear-gradient(to right, rgba(244,248,255,0.04), transparent); }
+.builder-wall::after  { right: 0; background: linear-gradient(to left, rgba(244,248,255,0.04), transparent); }
+.builder-wall-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.builder-wall-header h2 span { color: var(--teal); }
+.marquee-wrap { overflow: hidden; margin-bottom: 16px; }
+.marquee-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+.marquee-wrap:nth-child(3) .marquee-track { animation-direction: reverse; animation-duration: 22s; }
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+.builder-logo-card {
+  flex-shrink: 0;
+  background: white;
+  border: 1.5px solid rgba(10,22,40,0.07);
+  border-radius: var(--radius-lg);
+  padding: 18px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: none;
+  transition: all var(--duration) var(--ease);
+  min-width: 180px;
+}
+.builder-logo-card:hover {
+  border-color: var(--teal);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+.builder-logo-card span {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--navy-60);
+  letter-spacing: -0.02em;
+  transition: color var(--duration) var(--ease);
+}
+.builder-logo-card:hover span { color: var(--teal); }
+
+/* ═══════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════ */
+.testimonials {
+  padding: 110px 0;
+  background: white;
+  position: relative;
+  overflow: hidden;
+}
+.testimonials::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: -60px;
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, rgba(31,184,212,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.testi-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.testi-left .section-label { margin-bottom: 20px; }
+.testi-left h2 { margin-bottom: 16px; }
+.testi-left h2 span { color: var(--orange); }
+.testi-left p { margin-bottom: 28px; }
+.testi-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.testi-metric {
+  background: var(--bg);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+.testi-metric-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1;
+}
+.testi-metric-num span { color: var(--teal); }
+.testi-metric-label { font-size: 0.78rem; color: var(--navy-40); margin-top: 4px; }
+
+.testi-carousel { position: relative; }
+.testimonial-slide {
+  background: var(--bg);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 500ms var(--ease), transform 500ms var(--ease);
+  pointer-events: none;
+}
+.testimonial-slide.active {
+  opacity: 1;
+  transform: translateY(0);
+  position: relative;
+  pointer-events: auto;
+}
+.testi-quote-mark {
+  font-family: var(--font-display);
+  font-size: 6rem;
+  font-weight: 900;
+  color: var(--orange);
+  line-height: 0.5;
+  margin-bottom: 24px;
+  opacity: 0.3;
+}
+.testi-text {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--navy);
+  margin-bottom: 28px;
+  font-style: italic;
+}
+.testi-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.testi-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: white;
+  flex-shrink: 0;
+}
+.testi-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.95rem;
+}
+.testi-sub { font-size: 0.78rem; color: var(--navy-40); }
+.testi-stars { color: #f59e0b; font-size: 0.8rem; margin-top: 2px; }
+
+.testi-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+.testi-nav-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(10,22,40,0.15);
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: none;
+  transition: all var(--duration) var(--ease);
+}
+.testi-nav-btn:hover { border-color: var(--teal); background: var(--teal); }
+.testi-nav-btn:hover svg { stroke: white; }
+.testi-nav-btn svg { width: 16px; height: 16px; stroke: var(--navy); stroke-width: 2; fill: none; transition: stroke var(--duration) var(--ease); }
+.testi-dots {
+  display: flex;
+  gap: 8px;
+}
+.testi-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(10,22,40,0.15);
+  cursor: none;
+  transition: all var(--duration) var(--ease);
+}
+.testi-dot.active { background: var(--teal); width: 24px; border-radius: 4px; }
+
+/* ═══════════════════════════════
+   FINAL CTA
+═══════════════════════════════ */
+.final-cta {
+  padding: 120px 0;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 40px, 100% 100%, 0 100%);
+  margin-top: -40px;
+}
+.final-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(31,184,212,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31,184,212,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+.final-cta::after {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(31,184,212,0.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+.final-cta-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.final-cta h2 {
+  color: white;
+  margin-bottom: 16px;
+}
+.final-cta h2 span { color: var(--teal); }
+.final-cta p {
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 40px;
+  font-size: 1.05rem;
+}
+.final-cta-btns {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.final-cta-btns .btn svg { width: 18px; height: 18px; }
+
+/* ═══════════════════════════════
+   RESPONSIVE
+═══════════════════════════════ */
+@media (max-width: 1024px) {
+  .steps-row { grid-template-columns: 1fr; gap: 24px; }
+  .step-connector { transform: rotate(90deg); }
+  .featured-grid .property-card:nth-child(2) { margin-top: 0; }
+}
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-left { padding: 140px 28px 60px; }
+  .hero-right {
+    height: 320px;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .hero-badge { display: none; }
+  .stats-band-content { grid-template-columns: repeat(2, 1fr); }
+  .stat-item:nth-child(2) { border-right: none; }
+  .collections-grid { grid-template-columns: 1fr; }
+  .collection-card { height: 280px; }
+  .featured-grid { grid-template-columns: 1fr; }
+  .testi-inner { grid-template-columns: 1fr; gap: 48px; }
+}
+@media (max-width: 600px) {
+  .hero-headline { font-size: 2.6rem; }
+  .stats-band-content { grid-template-columns: 1fr 1fr; }
+  .final-cta { padding: 80px 0; }
+}
+  </style>
+</head>
+<body>
+
+<!-- Cursor -->
+
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo.png" alt="Arrow Properties">
+      <div class="nav-logo-text">Arrow Properties<small>Your Path to a New Home</small></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="properties.html">Properties</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="contact.html" class="btn btn-primary" style="padding:9px 20px;font-size:0.82rem;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81 19.79 19.79 0 010 2.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.19v2.73z"/></svg>
+        Get in Touch
+      </a>
+      <button class="nav-hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      Trusted Real Estate Partner
+    </div>
+
+    <h1 class="hero-headline">
+      <span class="thin">Your Path</span>
+      <span class="accent">to a New</span>
+      <span class="teal">Home.</span>
+    </h1>
+
+    <p class="hero-sub">
+      We connect ambitious buyers with extraordinary properties — residential, commercial and luxury — from builders you can trust.
+    </p>
+
+    <form class="hero-search" id="heroSearch">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search by location, builder, or type…" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="hero-tags">
+      <a href="properties.html?type=residential" class="hero-tag">🏠 Residential</a>
+      <a href="properties.html?type=luxury" class="hero-tag">💎 Luxury</a>
+      <a href="properties.html?type=commercial" class="hero-tag">🏢 Commercial</a>
+      <a href="properties.html?filter=ready" class="hero-tag">✅ Ready to Move</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=85&auto=format&fit=crop" alt="Luxury property" loading="eager">
+    <div class="hero-right-overlay"></div>
+
+    <div class="hero-badge">
+      <div class="hero-badge-num">15+</div>
+      <div class="hero-badge-text">Builder<br>Partners</div>
+    </div>
+
+    <div class="hero-floating-card">
+      <div class="hero-fc-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div>
+        <div class="hero-fc-label">New Listings This Month</div>
+        <div class="hero-fc-value">24 Properties Added</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS BAND ═══ -->
+<div class="stats-band">
+  <div class="stats-band-inner">
+    <div class="container">
+      <div class="stats-band-content">
+        <div class="stat-item">
+          <div class="stat-num" data-target="250" data-suffix="+">0</div>
+          <div class="stat-label">Properties Listed</div>
+          <div class="stat-arrow">
+            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            Updated Weekly
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="15" data-suffix="+">0</div>
+          <div class="stat-label">Builder Partners</div>
+          <div class="stat-arrow">
+            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            Top Developers
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="500" data-suffix="+">0</div>
+          <div class="stat-label">Happy Families</div>
+          <div class="stat-arrow">
+            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            And Counting
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="8" data-suffix=" Yrs">0</div>
+          <div class="stat-label">Of Excellence</div>
+          <div class="stat-arrow">
+            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            Est. 2016
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ COLLECTIONS ═══ -->
+<section class="collections">
+  <div class="container">
+    <div class="collections-header reveal">
+      <div class="section-label">Browse By Category</div>
+      <h2>Find What <em style="font-style:normal;color:var(--orange)">Fits</em> You</h2>
+      <p style="margin-top:12px;">Whether you're searching for a family home, a smart investment, or a premium workspace — we've got you covered.</p>
+    </div>
+    <div class="collections-grid">
+      <a href="properties.html?type=residential" class="collection-card reveal">
+        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=700&q=80&auto=format&fit=crop" alt="Residential" loading="lazy">
+        <div class="collection-card-overlay"></div>
+        <div class="collection-card-body">
+          <div class="collection-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="collection-label">Residential</div>
+          <div class="collection-count">120+ Properties</div>
+          <div class="collection-arrow">
+            Browse All
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </a>
+      <a href="properties.html?type=luxury" class="collection-card reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=700&q=80&auto=format&fit=crop" alt="Luxury" loading="lazy">
+        <div class="collection-card-overlay"></div>
+        <div class="collection-card-body">
+          <div class="collection-icon">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="collection-label">Luxury</div>
+          <div class="collection-count">60+ Properties</div>
+          <div class="collection-arrow">
+            Browse All
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </a>
+      <a href="properties.html?type=commercial" class="collection-card reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80&auto=format&fit=crop" alt="Commercial" loading="lazy">
+        <div class="collection-card-overlay"></div>
+        <div class="collection-card-body">
+          <div class="collection-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div class="collection-label">Commercial</div>
+          <div class="collection-count">70+ Properties</div>
+          <div class="collection-arrow">
+            Browse All
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURED PROPERTIES ═══ -->
+<section class="featured-props">
+  <div class="container">
+    <div class="featured-header">
+      <div>
+        <div class="section-label reveal">Handpicked For You</div>
+        <h2 class="reveal reveal-delay-1">Featured <span>Properties</span></h2>
+        <p class="reveal reveal-delay-2">Carefully selected from our exclusive builder portfolio — the best of what's available right now.</p>
+      </div>
+      <a href="properties.html" class="btn btn-outline reveal reveal-delay-3">
+        View All Properties
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="featured-grid">
+      <!-- Card 1 -->
+      <a href="property-detail.html" class="property-card reveal">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80&auto=format&fit=crop" alt="Skyline Residences" loading="lazy">
+          <div class="card-ribbon">New Launch</div>
+          <div class="card-builder-badge">By Shalimar Group</div>
+        </div>
+        <div class="card-body">
+          <div class="card-price"><sup>₹</sup>85<span> Lakhs onwards</span></div>
+          <div class="card-price-label">Starting Price</div>
+          <div class="card-title">Skyline Residences</div>
+          <div class="card-meta">
+            <span class="card-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+              3 BHK
+            </span>
+            <span class="card-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+              1,480 sq.ft
+            </span>
+            <span class="card-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+              Floor 4–18
+            </span>
+          </div>
+          <div class="card-footer">
+            <span class="card-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Gomti Nagar, Lucknow
+            </span>
+            <span class="card-cta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 2 (elevated) -->
+      <a href="property-detail.html" class="property-card reveal reveal-delay-1">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80&auto=format&fit=crop" alt="The Crown Villa" loading="lazy">
+          <div class="card-ribbon">Luxury</div>
+          <div class="card-builder-badge">By DPS Group</div>
+        </div>
+        <div class="card-body">
+          <div class="card-price"><sup>₹</sup>2.4<span> Crore</span></div>
+          <div class="card-price-label">Starting Price</div>
+          <div class="card-title">The Crown Villa</div>
+          <div class="card-meta">
+            <span class="card-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+              4 BHK + Study
+            </span>
+            <span class="card-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+              3,200 sq.ft
+            </span>
+          </div>
+          <div class="card-footer">
+            <span class="card-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Hazratganj, Lucknow
+            </span>
+            <span class="card-cta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 3 -->
+      <a href="property-detail.html" class="property-card reveal reveal-delay-2">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80&auto=format&fit=crop" alt="Arrow Business Hub" loading="lazy">
+          <div class="card-ribbon">Commercial</div>
+          <div class="card-builder-badge">By Ansal Group</div>
+        </div>
+        <div class="card-body">
+          <div class="card-price"><sup>₹</sup>1.1<span> Crore</span></div>
+          <div class="card-price-label">Starting Price</div>
+          <div class="card-title">Arrow Business Hub</div>
+          <div class="card-meta">
+            <span class="card-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/></svg>
+              Office Spaces
+            </span>
+            <span class="card-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+              800–2,400 sq.ft
+            </span>
+          </div>
+          <div class="card-footer">
+            <span class="card-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Vibhuti Khand, Lucknow
+            </span>
+            <span class="card-cta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW ARROW WORKS ═══ -->
+<section class="how-works">
+  <div class="container">
+    <div class="how-works-header reveal">
+      <div class="section-label" style="justify-content:center;margin:0 auto 16px;">The Process</div>
+      <h2>Your Journey, <em>Simplified</em></h2>
+      <p style="margin-top:12px;">We've removed every friction point from the home-buying experience. Here's how we make it effortless.</p>
+    </div>
+    <div class="steps-row">
+      <div class="step-card reveal">
+        <div class="step-number">1</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <div class="step-title">Browse & Discover</div>
+        <p class="step-desc">Explore our curated inventory of 250+ properties across residential, commercial and luxury categories.</p>
+      </div>
+
+      <div class="step-connector reveal reveal-delay-1">
+        <svg viewBox="0 0 80 24" fill="none">
+          <path d="M4 12 Q20 4 40 12 Q60 20 76 12" stroke="#1FB8D4" stroke-width="2" stroke-dasharray="4 4"/>
+          <path d="M68 6 L76 12 L68 18" stroke="#1FB8D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="step-card reveal reveal-delay-2">
+        <div class="step-number">2</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81 19.79 19.79 0 010 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.19z"/></svg>
+        </div>
+        <div class="step-title">Talk to Our Experts</div>
+        <p class="step-desc">Get personalized guidance from our team. We understand your needs and shortlist the best-fit properties.</p>
+      </div>
+
+      <div class="step-connector reveal reveal-delay-3">
+        <svg viewBox="0 0 80 24" fill="none">
+          <path d="M4 12 Q20 20 40 12 Q60 4 76 12" stroke="#E8541A" stroke-width="2" stroke-dasharray="4 4"/>
+          <path d="M68 6 L76 12 L68 18" stroke="#E8541A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="step-card reveal reveal-delay-4">
+        <div class="step-number" style="background:var(--orange);">3</div>
+        <div class="step-icon" style="background:var(--orange-10);">
+          <svg viewBox="0 0 24 24" style="fill:var(--orange)"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="step-title">Get Your Keys</div>
+        <p class="step-desc">We handle all paperwork, negotiations and legalities — so all you do is show up on moving day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BUILDER WALL ═══ -->
+<section class="builder-wall">
+  <div class="container">
+    <div class="builder-wall-header reveal">
+      <div class="section-label" style="justify-content:center;margin:0 auto 14px;">Our Builder Network</div>
+      <h2>Properties From <span>Names You Trust</span></h2>
+      <p style="margin-top:10px;max-width:480px;margin-left:auto;margin-right:auto;">We partner exclusively with established developers to ensure quality, legality and timely delivery.</p>
+    </div>
+  </div>
+  <!-- Row 1 — left to right -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="builder-logo-card"><span>Shalimar Group</span></div>
+      <div class="builder-logo-card"><span>DPS Builders</span></div>
+      <div class="builder-logo-card"><span>Ansal Housing</span></div>
+      <div class="builder-logo-card"><span>Eldeco Group</span></div>
+      <div class="builder-logo-card"><span>Omaxe Ltd.</span></div>
+      <div class="builder-logo-card"><span>Supertech</span></div>
+      <div class="builder-logo-card"><span>Godrej Properties</span></div>
+      <div class="builder-logo-card"><span>Gaursons</span></div>
+    </div>
+  </div>
+  <!-- Row 2 — right to left -->
+  <div class="marquee-wrap">
+    <div class="marquee-track" style="animation-direction:reverse;animation-duration:22s;">
+      <div class="builder-logo-card"><span>Mahindra Lifespaces</span></div>
+      <div class="builder-logo-card"><span>Tata Housing</span></div>
+      <div class="builder-logo-card"><span>Brigade Group</span></div>
+      <div class="builder-logo-card"><span>Puravankara</span></div>
+      <div class="builder-logo-card"><span>Prestige Group</span></div>
+      <div class="builder-logo-card"><span>Lodha Group</span></div>
+      <div class="builder-logo-card"><span>Sobha Realty</span></div>
+      <div class="builder-logo-card"><span>Embassy Group</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="testimonials">
+  <div class="container">
+    <div class="testi-inner">
+      <div class="testi-left reveal">
+        <div class="section-label">Client Stories</div>
+        <h2>What Our <span>Buyers Say</span></h2>
+        <p>Real experiences from real people who found their perfect property through Arrow Properties.</p>
+        <div class="testi-metrics" style="margin-top:32px;">
+          <div class="testi-metric">
+            <div class="testi-metric-num" data-target="98" data-suffix="%"><span>98%</span></div>
+            <div class="testi-metric-label">Satisfaction Rate</div>
+          </div>
+          <div class="testi-metric">
+            <div class="testi-metric-num" data-target="500" data-suffix="+"><span>500+</span></div>
+            <div class="testi-metric-label">Deals Closed</div>
+          </div>
+          <div class="testi-metric">
+            <div class="testi-metric-num" data-target="4" data-suffix=".9★"><span>4.9★</span></div>
+            <div class="testi-metric-label">Average Rating</div>
+          </div>
+          <div class="testi-metric">
+            <div class="testi-metric-num" data-target="8" data-suffix=" Yrs"><span>8 Yrs</span></div>
+            <div class="testi-metric-label">In Business</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-carousel reveal reveal-delay-2">
+        <div class="testimonial-slide active">
+          <div class="testi-quote-mark">"</div>
+          <p class="testi-text">Arrow Properties made buying our first home completely stress-free. They understood exactly what we were looking for and never wasted our time with irrelevant listings. Got our keys in record time!</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:var(--teal);">RG</div>
+            <div>
+              <div class="testi-name">Rahul & Geeta Sharma</div>
+              <div class="testi-sub">Purchased 3BHK in Gomti Nagar</div>
+              <div class="testi-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-slide">
+          <div class="testi-quote-mark">"</div>
+          <p class="testi-text">As an investor, I needed someone who understood numbers, not just properties. The team at Arrow Properties gave me genuine insights on appreciation potential that no other broker had. Already purchased 3 units.</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:var(--orange);">AK</div>
+            <div>
+              <div class="testi-name">Amit Khanna</div>
+              <div class="testi-sub">Purchased 3 commercial units</div>
+              <div class="testi-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-slide">
+          <div class="testi-quote-mark">"</div>
+          <p class="testi-text">The luxury property we purchased through Arrow exceeded every expectation. Their network of premium builders is unmatched, and they negotiated a price we couldn't have gotten on our own. Truly exceptional.</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#6366f1;">PS</div>
+            <div>
+              <div class="testi-name">Priya Singhania</div>
+              <div class="testi-sub">Purchased villa in Hazratganj</div>
+              <div class="testi-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-controls">
+          <button class="testi-nav-btn testi-prev" aria-label="Previous">
+            <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <button class="testi-nav-btn testi-next" aria-label="Next">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <div class="testi-dots">
+            <div class="testi-dot active"></div>
+            <div class="testi-dot"></div>
+            <div class="testi-dot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══ -->
+<section class="final-cta">
+  <div class="container">
+    <div class="final-cta-inner">
+      <div class="section-label reveal" style="justify-content:center;color:rgba(255,255,255,0.5);">Ready? Let's Talk</div>
+      <h2 class="reveal reveal-delay-1">Find Your <span>Perfect</span><br>Property Today</h2>
+      <p class="reveal reveal-delay-2">Our experts are available 6 days a week. No pressure, no sales pitch — just honest guidance to help you make the best decision.</p>
+      <div class="final-cta-btns reveal reveal-delay-3">
+        <a href="properties.html" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Browse Properties
+        </a>
+        <a href="https://wa.me/919999999999" class="btn btn-orange" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us
+        </a>
+        <a href="contact.html" class="btn btn-outline-white">
+          Schedule a Visit
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="assets/logo.png" alt="Arrow Properties">
+          <div class="footer-logo-text">Arrow Properties<small>Your Path to a New Home</small></div>
+        </div>
+        <p class="footer-tagline">A premium real estate brokerage connecting buyers with extraordinary properties from builders you can trust.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="footer-social-btn" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" class="footer-social-btn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="https://wa.me/919999999999" class="footer-social-btn" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.126 1.534 5.862L0 24l6.306-1.654A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <ul class="footer-links">
+          <li><a href="properties.html?type=residential">Residential</a></li>
+          <li><a href="properties.html?type=luxury">Luxury</a></li>
+          <li><a href="properties.html?type=commercial">Commercial</a></li>
+          <li><a href="properties.html?filter=ready">Ready to Move</a></li>
+          <li><a href="properties.html?filter=new">New Launches</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="about.html#team">Our Team</a></li>
+          <li><a href="about.html#builders">Builder Partners</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Reach Us</h5>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <span>Arrow Properties, Hazratganj, Lucknow, UP 226001</span>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 012 4.18 2 2 0 014 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 18z"/></svg>
+          </div>
+          <a href="tel:+919999999999">+91 99999 99999</a>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <a href="mailto:hello@arrowproperties.in">hello@arrowproperties.in</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Arrow Properties. All rights reserved.</span>
+      <span>Designed with ♥ for homebuyers</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/919999999999" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script src="js/main.js"></script>
+</body>
+</html>
